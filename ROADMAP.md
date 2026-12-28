@@ -87,6 +87,17 @@ site or obtain a key.
 - [ ] list of results that are cheaper to recompute than to keep
 - [ ] storage periods, quotas, encrypted archives, list of all copies, test restores
 
+## One store
+
+- [ ] [fortstore](https://github.com/lazy-fortran/fortstore), the store of FortOS, moves into this repository with its history and becomes the folder `store`. It stays usable by itself, without the rest of dat
+- [ ] a store in files beside the one on a bare disk
+- [ ] compression as one more kind of record. Stores that exist stay readable
+- [ ] cutting of large files into pieces in machine language, since it limits saving to about 120 MB/s
+- [ ] the commands of dat use this store. Runs in the store of fx are copied once, then that way is removed
+- [ ] MCP server over the same functions as the command
+
+Done when a stick of FortOS and a folder on Linux are read and written by the same `dat`.
+
 ## Several machines
 
 Their steps are in [SCALE.md](SCALE.md#order).
