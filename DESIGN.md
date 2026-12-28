@@ -89,7 +89,7 @@ Each cache belongs to the program that knows when its content is valid.
 | RAM layer of the store | recent objects | fx, on behalf of fo or dat |
 | build cache | compiled modules, test results | fo |
 | object cache on SSD | copies of data objects | dat |
-| scratch on ramdisk or SSD | files of a running job | dat, one directory per run |
+| scratch, in RAM up to a limit, then on SSD | files of a running job | dat, one directory per run |
 | store on hard disk or S3 | kept objects | dat |
 | archive on tape | packed objects | dat |
 

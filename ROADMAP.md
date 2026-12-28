@@ -57,7 +57,9 @@ measurably slow interactive work.
 
 - [ ] named places: scratch, cache, store, archive ([#1](https://github.com/lazy-fortran/dat/issues/1))
 - [ ] automatic removal of cached copies that have a verified kept copy
-- [ ] ramdisk as scratch
+- [ ] `dat mount` shows scratch and kept folders through FUSE on Linux, without administrator rights. Scratch can stand in for a `tmpfs` on `/tmp`:
+      in RAM up to a limit, then encrypted on the SSD with a key that ends with the mount. Test: with a limit of 1 GB, writing 20 GB keeps the
+      process below 1.5 GB of memory, and all bytes are read back. It replaces `tmpfs` only if a build is not slower in it
 - [ ] Slurm jobs, with the restriction on every MPI rank
 - [ ] packing of small files for tape and network
 - [ ] fetch in advance for the next runs
