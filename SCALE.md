@@ -3,6 +3,32 @@
 One program and one [format](https://github.com/lazy-fortran/fortstore/blob/main/FORMAT.md) serve a stick, a laptop, a team and a data center. [MODEL.md](MODEL.md) gives the common model of places, cost and failure,
 [DESIGN.md](DESIGN.md) the steps on one machine. This document adds several machines, several writers and rights. State: designed, not built.
 
+## Core
+
+**What never changes is a value, named by its hash. What changes is a name.** Four operations suffice:
+
+```text
+put(bytes)                   -> hash
+get(hash, range)             -> bytes
+read(name)                   -> hash
+commit(names: old -> new)       all together, or none if one of them has changed meanwhile
+```
+
+| Known as | Is |
+|---|---|
+| folder, table, index, bucket | a value that lists other values |
+| version, snapshot, branch, history | one more name |
+| transaction | one `commit` |
+| duplicate | the same hash |
+| damage | content that does not fit its hash |
+| cache, copy, backup, archive | the same value at another place |
+| origin | a value that lists inputs, program and cost |
+| garbage | what no name leads to |
+
+A place offers four operations as well: add if absent, read, list, remove. A bare disk gets them from a thin layer.
+Rights, encryption, cost and redundancy say who may use a value and where it lies. They change neither values nor names.
+A feature that needs a fifth operation is redesigned.
+
 ## Setups
 
 | Setup | Runs | Order of changes |
@@ -64,6 +90,19 @@ This is the only distributed algorithm in the system. It is a published one, tes
 
 A table in dat is a map to Parquet pieces and recent rows. `dat` offers it as a Delta table: it writes a Delta log that leads to the same Parquet files, so other programs read it without a conversion.
 The files are then readable for whoever may read this place, since these programs do not know the seal of dat. Only a person with the right to pass on data switches this on.
+
+## Lessons from git
+
+| git | dat |
+|---|---|
+| content named by its hash, folders as lists of hashes, each commit with the hash of the one before | the same |
+| a branch is a name | the same |
+| `fetch` sends what the other side lacks | taken over for copies between places |
+| `reflog` brings back what a wrong command removed | the last state of each hour and each day keeps a name |
+| works without a network, each copy is complete | taken over, but a copy may hold a part |
+| unused objects stay for a time | taken over |
+| joins two versions of a text line by line | stays with git. For other data dat reports a conflict and never joins silently |
+| large files, rights for a part and partial copies came late | part of the first design |
 
 ## Places below
 
