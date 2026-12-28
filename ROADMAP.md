@@ -84,6 +84,10 @@ site or obtain a key.
 - [ ] list of results that are cheaper to recompute than to keep
 - [ ] storage periods, quotas, encrypted archives, list of all copies, test restores
 
+## Several machines
+
+Their steps are in [SCALE.md](SCALE.md#order).
+
 ## Later decisions
 
 - dropping reproducible results without asking
