@@ -40,10 +40,30 @@ Of several writers [the first one to finish succeeds](https://docs.aws.amazon.co
 A machine that stops between 1 and 2 leaves packs to which nothing leads. Cleaning removes them after a period longer than any upload.
 A commit costs at least one round trip to the storage. Many small changes therefore share one commit.
 
+A repeated attempt must not count twice. A writer therefore puts a name of its own with the number of its last piece of work into the same change. After a crash it reads this number and
+continues behind it.
+
 ### Order on own machines
 
 For short waiting times the same log lies on three or five machines. A change counts as soon as a majority has it on disk. One or two of them may then fail. The format stays the same.
 This is the only distributed algorithm in the system. It is a published one, tested with its published model.
+
+## Tables
+
+[Delta Lake](https://github.com/delta-io/delta/blob/master/PROTOCOL.md) solves the same task for tables in object storage: Parquet files that never change, and a log of numbered commits that nobody overwrites.
+
+| Delta Lake | dat |
+|---|---|
+| numbered log, state by replay from a checkpoint | the same, with one kind of start record instead of several kinds of checkpoints |
+| progress of a writer in the same commit | taken over, see above |
+| lists of deleted rows instead of new data files | taken over for changes of single rows in columns |
+| smallest and largest value of each column per file, in the log | taken over, in the map of the table, so that a question reads only pieces that can match |
+| old files stay for a time, 7 days by default, so that running questions end | taken over for cleaning with several machines |
+| a table names the features that a reader or writer must know | taken over for every domain |
+| one log per table | one log per domain, so files and several tables change together |
+
+A table in dat is a map to Parquet pieces and recent rows. `dat` offers it as a Delta table: it writes a Delta log that leads to the same Parquet files, so other programs read it without a conversion.
+The files are then readable for whoever may read this place, since these programs do not know the seal of dat. Only a person with the right to pass on data switches this on.
 
 ## Places below
 
@@ -117,7 +137,7 @@ A mode is finished when its measurement is published, on the same machines and w
 |---|---|
 | files | btrfs, ext4 and ZFS with encryption, CephFS over a network |
 | objects | MinIO |
-| columns | DuckDB, ClickHouse |
+| columns | DuckDB, ClickHouse, Delta Lake with Spark |
 | rows | SQLite, PostgreSQL |
 | search, vectors | full text of SQLite, FAISS |
 | blocks | LVM, volumes of ZFS |
