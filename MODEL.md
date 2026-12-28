@@ -203,6 +203,48 @@ Two costs are easily overlooked:
 At first the system only proposes and shows the calculation. It acts alone when a project allows it, the recipe has
 reproduced the value and nobody has marked it as permanent. `n` and `q` are estimated from the records and corrected.
 
+### Originals
+
+An *original* has no recipe that gives the same bytes: a measurement, what a person wrote, the answer of a language model, what came from a network. Doing the work again gives something else, and an idea may not come twice.
+
+- The system never drops the last copy of an original. Only a person does.
+- `V` is the work to make something equally good: the time of the person, the price of the model. It decides the number of copies and not whether the original stays.
+- Text of people and models is small and therefore always kept, with the question, the version of the model and the files that it read.
+- What an agent computes on the way, such as compiled programs, has a recipe and is no original.
+
+### What a run depends on
+
+```text
+hash of all files that it may read, command, variables, seed, start time, kind of processor   ->   hash of the result
+```
+
+The files include programs, libraries, compiler and configuration. The store knows files and hashes only, no servers for code or packages. On FortOS the whole system is one folder with one hash.
+The record names this hash first, then the files that the run has really read, so that a change elsewhere leaves the result valid.
+A value may carry hints where it was found, such as an address in the network. A hint saves a fetch from the archive but does not count as a copy, since servers disappear. What it returns must have the same hash.
+Passwords and tokens never enter a record, only the fact that one was used.
+
+### Random numbers
+
+A run that asks the system for random numbers gets them from a seed that is new for each run and stands in its record. The program needs no change.
+
+| Wish | Seed |
+|---|---|
+| repeat | the recorded one: the same result |
+| more statistics | new ones: independent samples, known as such |
+
+- Who knows the record knows the numbers. Keys, passwords and connections therefore never get numbers from a recorded seed. It applies to confined runs only.
+- If threads take numbers from one sequence, their order changes the result. A sequence for each particle, computed from seed and number of the particle, gives the same result on any number of threads.
+- An instruction of the processor or the clock can bypass the system. A repetition then differs. Such a result is compared within its statistical error, and the record says so.
+
+### Network
+
+| Step | Network | Result |
+|---|---|---|
+| fetch | open | an original with address, time and hash |
+| compute | closed | has a recipe |
+
+A program that does both is recorded as not repeatable. If its requests go through dat, the first run keeps the answers and a repetition gets the same ones. Data that change at their source are fetched again as a new version.
+
 ## 7. Parallel work
 
 What can be split over which link depends on how often the parts talk to each other:
