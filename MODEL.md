@@ -172,7 +172,10 @@ If the only copy is lost, the task runs again. The hash shows whether the result
 ```
 
 - The most that a chain of recipes may need after a failure is a limit of the project, by default ten minutes. Before a chain gets longer, one value in it is copied. Copies for the archive follow later when the link is free.
-- The same choice serves reading: a machine that needs a value fetches it or computes it, whichever is faster.
+- The same choice serves reading. A program that needs a value waits for this one only, and gets it by the fastest way: fetch it, compute it, or both mixed.
+  Mixed means fetching the nearest intermediate value and computing on from there, or fetching some pieces and computing the others. If both ways are about equally fast, both start and the first one counts.
+- Machines send each other first names, recipes and hashes, then originals, then all other values by saved computing time per byte. After the first step every machine knows what exists, and only
+  originals are at risk until the second one ends.
 - It saves the transfer of data and not the order of names. The change of a name is still confirmed by the log.
 - It never holds for [originals](#originals). Input is copied before it counts as confirmed.
 
