@@ -5,7 +5,7 @@ where work runs, across processor cache, GPU, disk, cluster and cloud. This chan
 and risk, never the validity of the result. Everything it decides can be looked up and overruled.
 
 The model is the common basis of fx, fo, dat and FortOS. [VISION.md](VISION.md) shows what it is used
-for. State: design. Section 10 says what exists.
+for, and the [architecture](https://github.com/lazy-fortran/.github/blob/main/ARCHITECTURE.md) the borders between the parts. State: design. Section 10 says what exists.
 
 ## 1. Machines are places and links
 
@@ -150,6 +150,38 @@ The same thought applies to everything, not only to disks:
 
 Example: 1,000 nodes that each fail once in five years give `M` = 1.8 days. If an image costs one minute, the best interval
 is 1.2 hours.
+
+### Confirmed by its recipe
+
+A copy at a second place protects a value against the loss of the first one. For a value with a recipe there is a cheaper way:
+
+```text
+copy      confirmed when the value stands at two places          S bytes sent
+recipe    confirmed when recipe, inputs and hash stand at two    some kB sent, the value stays at one
+```
+
+If the only copy is lost, the task runs again. The hash shows whether the result is the same. The recipe suffices only if all of this holds:
+
+1. every input survives the same failure, as a value at two places or by a recipe of its own that ends in such values
+2. the task saw only its inputs (law 2)
+3. a repetition has already given equal bytes with this program and kind of processor
+4. computing again costs less than copying, both times weighted: `S / B` always, against `q t_run` for the probability `q` of a loss in the period
+
+```text
+100 GB over 1 GB/s: 100 s for each value.   t_run = 1 h, q = 0.01 % in the days of use: 0.4 s on average
+```
+
+- The most that a chain of recipes may need after a failure is a limit of the project, by default ten minutes. Before a chain gets longer, one value in it is copied. Copies for the archive follow later when the link is free.
+- The same choice serves reading. A program that needs a value waits for this one only, and gets it by the fastest way: fetch it, compute it, or both mixed.
+  Mixed means fetching the nearest intermediate value and computing on from there, or fetching some pieces and computing the others. If both ways are about equally fast, both start and the first one counts.
+- Machines send each other first names, recipes and hashes, then originals, then all other values by saved computing time per byte. After the first step every machine knows what exists, and only
+  originals are at risk until the second one ends.
+- It saves the transfer of data and not the order of names. The change of a name is still confirmed by the log.
+- It never holds for [originals](#originals). Input is copied before it counts as confirmed.
+
+[Spark](https://www.usenix.org/system/files/conference/nsdi12/nsdi12-final138.pdf) recovers lost data in memory from the operations that made them, and copies them when the chain grows long.
+[Nectar](https://www.usenix.org/legacy/event/osdi10/tech/full_papers/Gunda.pdf) replaced data in a data center by the programs that made them. Both work for programs written for them. Here it is planned for every confined run,
+and it also decides when a write counts as confirmed.
 
 ## 6. Keep, recompute, protect
 
@@ -318,8 +350,8 @@ Three rules keep this understandable:
   private copy that becomes a value when it is closed. Exceptions: a file that cannot be fetched is a read error, files not
   declared are missing, and a file through which running programs talk to each other must be declared as a stream.
 
-Several machines writing to the same open file are not supported by the views. This stays a task
-for cluster file systems and MPI-IO inside a task.
+Several machines can write to the same open file. The right to write then moves between them, so the result is right and
+the speed is that of one writer. Programs that need more write parts and confirm them together, as an adapter for MPI-IO does.
 
 ## 10. Division of work
 
@@ -348,17 +380,17 @@ Nearly everything of daily use is therefore possible on Linux and is built there
 | [Forty](https://github.com/lazy-fortran/forty) and [FortShell](https://github.com/lazy-fortran/fortshell) | talking to both and seeing results. All of it also works in a terminal and through MCP |
 | [FortOS](https://github.com/lazy-fortran/fortos/blob/main/DESIGN.md) | the same as a complete system |
 
-Below them lies [fx](https://github.com/lazy-fortran/fx), a library with this model and one resident process per user and
-machine. It holds the store, the queue and the budgets, so that fo and dat do not compete. It is not a product with
-commands of its own.
+Below them lies [fx](https://github.com/lazy-fortran/fx), a library for tasks, claims, budgets and the choice
+of a place. It knows no store: the program that uses it supplies values and names. Machines that share data run one service, `dat serve`, with the
+store and these tasks, so that fo and dat do not compete. A single machine needs none.
 
 FortOS thus consists of a kernel and a base above it, and the base also runs on Linux:
 
 ```text
 fo        dat        Forty, FortShell, other programs
 -----------------------------------------------------
-base: tasks, places, budgets                     fx
-      store, names, tables                       now in fx, later its own library
+base: tasks, claims, budgets                     fx
+      store, names, places, tables               dat, its library
 -----------------------------------------------------
 system module for Linux     system module for FortOS
 Linux                       FortOS kernel

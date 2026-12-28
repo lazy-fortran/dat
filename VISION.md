@@ -227,7 +227,7 @@ There are three levels, each with one owner:
 |---|---|
 | inside a program | OpenMP, MPI, GPU runtime |
 | on one machine | one pool in fx, shared by fo and dat |
-| on a cluster | Slurm. dat submits and follows jobs and does not replace it |
+| on several machines | fx, or Slurm where it exists. One of both owns a machine. fx understands the usual commands of Slurm, so scripts stay |
 
 ## 8. Parallelism
 
@@ -265,7 +265,7 @@ the disk.
 | answers | how was this computed? | where was it interrupted? |
 | lifetime | permanent | until the next image |
 
-On Linux, CRIU can do this for programs on one machine. GPU memory, connections to other
+The [architecture](https://github.com/lazy-fortran/.github/blob/main/ARCHITECTURE.md#stop-move-continue) says who saves and how a job moves to another machine. On Linux, CRIU can do this for programs on one machine. GPU memory, connections to other
 machines and files changed since then need separate treatment. dat can use CRIU for long runs.
 In FortOS it becomes a property of the whole system: memory is the fastest layer of the store,
 and a power failure loses the time since the last image.
@@ -318,7 +318,7 @@ State in December 2026:
 - **No hidden cost or failure.** The place is chosen by the system, but time, cost, age and failure can always be seen
   ([MODEL.md](MODEL.md)).
 - **No automatic deletion of what cannot be proved to be reproducible.**
-- **No replacement for git, Slurm, HDF5 or the file system on Linux.** Only FortOS keeps the store directly
-  on the disk.
+- **No complete rebuild of git, Slurm, HDF5 or PostgreSQL.** Their usual part is understood at the border, and whoever needs all of it runs the original
+  there. On Linux the store may lie in files or directly on a disk.
 - **No required central server.** One user on one laptop gets the full benefit.
 - **Each part is useful alone.** The vision may take years, and each step has to pay for itself.

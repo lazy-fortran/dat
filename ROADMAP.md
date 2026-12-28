@@ -22,6 +22,7 @@ Two runs that both write `out.nc` can be restored completely.
       Linux. On macOS dat records the run and reports that files are not restricted
 - [ ] `dat trace <file>`: the run, code and inputs behind a file
 - [ ] `dat repeat <run>`: compare identical or within a tolerance
+- [ ] measure on builds, tests and simulations of ours how many runs give equal bytes again, and what prevents it. Copying less by [recipes](MODEL.md#confirmed-by-its-recipe) pays only for these
 
 Done when a test program cannot read an undeclared file by any path, including links,
 open file descriptors and child processes.
@@ -96,7 +97,8 @@ site or obtain a key.
 - [ ] the commands of dat use this store. Runs in the store of fx are copied once, then that way is removed
 - [ ] [fx](https://github.com/lazy-fortran/fx) keeps tasks, dependencies and file watching and gives up its own store. It asks for values and names through the four operations, and the program that uses fx supplies the store. dat uses fx, so fx must not depend on dat
 - [ ] [fo](https://github.com/lazy-fortran/fo) supplies this store to fx. Results of builds then carry their cost, are shared between machines and leave a full disk first
-- [ ] MCP server over the same functions as the command
+- [ ] MCP server over the same functions as the command, through [fortmcp](https://github.com/lazy-fortran/fortmcp)
+- [ ] results of [fortcache](https://github.com/lazy-fortran/fortcache) lie in this store, only its key of a compiler call stays there
 
 Done when a stick of FortOS and a folder on Linux are read and written by the same `dat`, and a build of fo on one is reused on the other.
 

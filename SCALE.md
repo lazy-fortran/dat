@@ -71,8 +71,9 @@ continues behind it.
 
 ### Order on own machines
 
-For short waiting times the same log lies on three or five machines. A change counts as soon as a majority has it on disk. One or two of them may then fail. The format stays the same.
-This is the only distributed algorithm in the system. It is a published one, tested with its published model.
+For short waiting times the same log lies on three or five machines. The algorithm is [Raft](https://raft.github.io/raft.pdf), the only one of its kind in the system: one elected leader,
+and a change is confirmed when Raft has it on the disks of a majority. One or two machines may then fail. The format stays the same.
+The [architecture](https://github.com/lazy-fortran/.github/blob/main/ARCHITECTURE.md#failure-and-failover) says what happens at each failure.
 
 ## Tables
 
@@ -131,7 +132,7 @@ A copy that lags behind sends what its limit allows, oldest first, and raises an
 | fixed state | always the same | none |
 
 Every state is complete: files, rows and indices of one change appear together. If the network splits, the side with the majority goes on writing and the other one reads `known`.
-A domain can allow writing on both sides. Both states are then kept as branches until a rule or a person joins them.
+A domain can allow the other side to write a branch, a second name, until a rule or a person joins both.
 
 ## Rules of a domain
 
@@ -232,14 +233,14 @@ Each step works by itself and keeps all limits above.
 
 | Step | Result |
 |---|---|
-| 1 | a store that survives power cuts and damaged start records, with history and compression |
+| 1 | a store that survives power cuts and damaged start records, with history and compression, in this repository |
 | 2 | encrypted copy off site that cannot be deleted from here, test of its return, `dat check` for copies and age |
-| 3 | object storage as a place, several writers with conditional writes |
-| 4 | records of runs, cost decides what is kept, copied or computed again |
-| 5 | tables and SQL, then MCP |
-| 6 | `dat serve`: login, sharing by keys, rights, trace, storage periods, S3 |
-| 7 | three and five machines with a majority, parity, repair, shares of speed |
-| 8 | full text and vectors |
-| 9 | updates without a stop, measurements for operation, review by an outside security firm |
+| 3 | `dat serve`: a folder shared by two machines, sharing by keys |
+| 4 | three and five machines with Raft, claims, repair, replacement of a version without a stop |
+| 5 | records of runs, tasks run where their data are, cost decides what is kept, copied or computed again |
+| 6 | tables and SQL, MCP, a cache with the basic commands of Redis |
+| 7 | object storage as a place for the log, S3 as a view |
+| 8 | login, rights, trace, storage periods, shares of speed |
+| 9 | parity, full text and vectors, measurements for operation, review by an outside security firm |
 
 Blocks as a device follow only if a user needs them.
