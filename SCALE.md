@@ -133,9 +133,41 @@ A copy that lags behind sends what its limit allows, oldest first, and raises an
 Every state is complete: files, rows and indices of one change appear together. If the network splits, the side with the majority goes on writing and the other one reads `known`.
 A domain can allow writing on both sides. Both states are then kept as branches until a rule or a person joins them.
 
+## Rules of a domain
+
+A domain has one short list of rules. A new domain has the rules of `work`, so nobody has to write any. The names are the classes of storage that S3 shows.
+
+| Rule | `scratch` | `work` | `keep` | `personal`, an example |
+|---|---|---|---|---|
+| copies | 1 | 2 on different machines | 3 in two buildings, one that nobody can delete | as `keep` |
+| location | any | any | any | only in the EU |
+| earlier states | none | hours, days, months | all | 90 days |
+| storage period | until the room is needed | until a person deletes | at least 10 years | at most 3 years, then erased |
+| second place behind by at most | | 1 day | 1 hour | 1 hour |
+| speed | what is left | normal | normal | normal |
+| trace | changes | changes | changes and reading | changes and reading |
+
+- **Places describe themselves.** Machine, building, country, owner, and whether they can refuse deletion are facts about a place. A rule names what is required, and dat chooses the places.
+- **Speed** is a guaranteed share and an upper limit for each domain, plus an optional largest waiting time. Repair, copying and cleaning take what is left, but never less than the rule on copies needs.
+- **Backup is no separate product.** It is a place off site with other login data that may add and not delete. dat reads a sample back every week, and every three months it restores a whole domain and compares the hashes.
+- **Erasing** what never changes: a person or a case that may have to be erased gets a domain of its own. Its key is destroyed at all places, which makes every copy unreadable, also the ones that refuse deletion.
+- **Hold.** A right of its own stops every deletion and erasure in a domain until it is lifted. If two rules contradict each other, dat refuses them when they are set, not years later.
+
+Rules are enforced where they cannot be avoided:
+
+| Rule | Enforced by |
+|---|---|
+| who can read | the key. Without it the bytes are useless, at every place |
+| who can change names | the log, which takes only signed changes of holders of the right |
+| no deletion before the period ends | the place, by its own lock on deletion. dat shows a rule as fulfilled only if the place confirms this |
+| location, copies | dat sends no pack to a place that does not fit, and counts what is really there |
+| trace | the log. Each entry contains the hash of the one before, and a second place holds the newest hash, so removing an entry is noticed |
+
+`dat check` compares rules with facts and lists what is broken. The report with the log is the evidence for an audit. dat supplies the means for laws and standards, and the certificate is given to an organisation, not to a program.
+
 ## Redundancy
 
-A domain states a requirement, such as "survives the loss of a building". Copies, parity or a recipe follow from the [cost](MODEL.md#5-failure-and-redundancy).
+Copies, parity or a recipe follow from the [rules of the domain](#rules-of-a-domain) and the [cost](MODEL.md#5-failure-and-redundancy).
 Every machine compares its packs with the list, reads all of them again within a set period, and fetches or computes what is missing or damaged. Several machines repair at once, as the packs of one lie spread over all others.
 
 ## Rights
@@ -143,11 +175,12 @@ Every machine compares its packs with the list, reads all of them again within a
 | Task | Solution |
 |---|---|
 | who | users and groups of the existing login (OpenID Connect), short-lived tokens for programs and agents |
+| sharing encrypted data | the key of the domain is sealed once for each member, with the public key of the member. A new member needs one small record and no new copy of the data |
 | may do what | read, add, change names, delete, grant. For a domain or a part of its names. What is not allowed is denied |
 | where it is checked | by `dat serve`, for every view alike: files, S3, SQL, search, MCP. Without a server by the storage and by who has the key |
 | protection from the storage provider | packs are sealed before they leave the machine |
 | withdrawal | tokens end at once, new packs get a new key. What somebody has already read cannot be taken back |
-| trace | each access is an entry in a log that its users cannot change |
+| trace | who read or changed what and when, and from which data and program it was made ([origin](MODEL.md#11-origin-and-limits)), in a log that its users cannot change |
 | deletion | only a holder of this right, after a period in which it can be undone. A second copy can refuse deletion altogether |
 
 Equal values are stored once within a domain only. Otherwise the size of an upload would tell whether another domain has the same file.
@@ -200,12 +233,12 @@ Each step works by itself and keeps all limits above.
 | Step | Result |
 |---|---|
 | 1 | a store that survives power cuts and damaged start records, with history and compression |
-| 2 | encrypted copy at a second place, test of its return |
+| 2 | encrypted copy off site that cannot be deleted from here, test of its return, `dat check` for copies and age |
 | 3 | object storage as a place, several writers with conditional writes |
 | 4 | records of runs, cost decides what is kept, copied or computed again |
 | 5 | tables and SQL, then MCP |
-| 6 | `dat serve`: login, rights, trace, S3 |
-| 7 | three and five machines with a majority, parity, repair |
+| 6 | `dat serve`: login, sharing by keys, rights, trace, storage periods, S3 |
+| 7 | three and five machines with a majority, parity, repair, shares of speed |
 | 8 | full text and vectors |
 | 9 | updates without a stop, measurements for operation, review by an outside security firm |
 
