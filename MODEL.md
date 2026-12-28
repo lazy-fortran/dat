@@ -5,7 +5,7 @@ where work runs, across processor cache, GPU, disk, cluster and cloud. This chan
 and risk, never the validity of the result. Everything it decides can be looked up and overruled.
 
 The model is the common basis of fx, fo, dat and FortOS. [VISION.md](VISION.md) shows what it is used
-for. State: design. Section 10 says what exists.
+for, and the [architecture](https://github.com/lazy-fortran/.github/blob/main/ARCHITECTURE.md) the borders between the parts. State: design. Section 10 says what exists.
 
 ## 1. Machines are places and links
 
@@ -318,8 +318,8 @@ Three rules keep this understandable:
   private copy that becomes a value when it is closed. Exceptions: a file that cannot be fetched is a read error, files not
   declared are missing, and a file through which running programs talk to each other must be declared as a stream.
 
-Several machines writing to the same open file are not supported by the views. This stays a task
-for cluster file systems and MPI-IO inside a task.
+Several machines can write to the same open file. The right to write then moves between them, so the result is right and
+the speed is that of one writer. Programs that need more write parts and confirm them together, as an adapter for MPI-IO does.
 
 ## 10. Division of work
 
@@ -348,17 +348,17 @@ Nearly everything of daily use is therefore possible on Linux and is built there
 | [Forty](https://github.com/lazy-fortran/forty) and [FortShell](https://github.com/lazy-fortran/fortshell) | talking to both and seeing results. All of it also works in a terminal and through MCP |
 | [FortOS](https://github.com/lazy-fortran/fortos/blob/main/DESIGN.md) | the same as a complete system |
 
-Below them lies [fx](https://github.com/lazy-fortran/fx), a library with this model and one resident process per user and
-machine. It holds the store, the queue and the budgets, so that fo and dat do not compete. It is not a product with
-commands of its own.
+Below them lies [fx](https://github.com/lazy-fortran/fx), a library for tasks, claims, budgets and the choice
+of a place. It knows no store: the program that uses it supplies values and names. Machines that share data run one service, `dat serve`, with the
+store and these tasks, so that fo and dat do not compete. A single machine needs none.
 
 FortOS thus consists of a kernel and a base above it, and the base also runs on Linux:
 
 ```text
 fo        dat        Forty, FortShell, other programs
 -----------------------------------------------------
-base: tasks, places, budgets                     fx
-      store, names, tables                       now in fx, later its own library
+base: tasks, claims, budgets                     fx
+      store, names, places, tables               dat, its library
 -----------------------------------------------------
 system module for Linux     system module for FortOS
 Linux                       FortOS kernel
