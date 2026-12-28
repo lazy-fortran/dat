@@ -12,7 +12,7 @@ already in use.
 | `dat run`, `dat repeat`, `dat trace`, `dat watch` and access policies | planned |
 
 [VISION.md](VISION.md) shows the destination, [MODEL.md](MODEL.md) the common model for data and computing, [DESIGN.md](DESIGN.md) what is built first,
-[ROADMAP.md](ROADMAP.md) the order.
+[ROADMAP.md](ROADMAP.md) the order, [SCALE.md](SCALE.md) the way from one USB stick to a data center.
 
 ## Install
 
