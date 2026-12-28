@@ -101,6 +101,15 @@ Example: a task needs 100 GB and takes 60 min here and 10 min on a faster machin
 | 0.1 GB/s | 17 min | move the data, if the machine is free |
 | 0.02 GB/s | 83 min | compute here |
 
+A value of size `S` that needs `W` operations is better computed than fetched, if
+
+```text
+W / S  <  P / B          operations per byte of the value  <  computing rate per bandwidth of the link
+```
+
+and its inputs are near. Where bandwidth limits, computing wins, and where computing limits, keeping wins. Example: a core with 50 billion operations per second and 10 GB/s from memory. A number of 8 bytes is better computed
+if this takes less than 40 operations. The same inequality holds for disk, network and GPU with their `B`. Inside a task the program or the compiler uses it, as solvers without a stored matrix do. From the task upwards the system does.
+
 Two rules follow for every link:
 
 - One request should be about ten times `L B`. Where a link serves several requests at once, smaller ones are sent in
