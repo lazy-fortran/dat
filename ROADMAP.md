@@ -80,7 +80,10 @@ site or obtain a key.
 
 - [ ] pieces of large files, comparison and copy of stores by hash
 - [ ] second site and archive following the rule 3-2-1-1-0
-- [ ] RO-Crate export for publications
+- [ ] RO-Crate export for publications: the result with its inputs, code version and origin as ordinary files that need no dat
+- [ ] `dat publish <run> --to zenodo`: checks licence, authors and labels, then makes a draft. A person publishes it, since a published record stays. The DOI is noted
+      with the run, and `dat pull <DOI>` fetches and checks it again
+- [ ] large files in git repositories: git keeps a short text with the hash, dat the content, so that one commit fixes code and data
 - [ ] list of results that are cheaper to recompute than to keep
 - [ ] storage periods, quotas, encrypted archives, list of all copies, test restores
 
