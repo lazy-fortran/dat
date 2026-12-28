@@ -94,9 +94,11 @@ site or obtain a key.
 - [ ] compression as one more kind of record. Stores that exist stay readable
 - [ ] cutting of large files into pieces in machine language, since it limits saving to about 120 MB/s
 - [ ] the commands of dat use this store. Runs in the store of fx are copied once, then that way is removed
+- [ ] [fx](https://github.com/lazy-fortran/fx) keeps tasks, dependencies and file watching and gives up its own store. It asks for values and names through the four operations, and the program that uses fx supplies the store. dat uses fx, so fx must not depend on dat
+- [ ] [fo](https://github.com/lazy-fortran/fo) supplies this store to fx. Results of builds then carry their cost, are shared between machines and leave a full disk first
 - [ ] MCP server over the same functions as the command
 
-Done when a stick of FortOS and a folder on Linux are read and written by the same `dat`.
+Done when a stick of FortOS and a folder on Linux are read and written by the same `dat`, and a build of fo on one is reused on the other.
 
 ## Several machines
 
