@@ -22,6 +22,7 @@ Two runs that both write `out.nc` can be restored completely.
       Linux. On macOS dat records the run and reports that files are not restricted
 - [ ] `dat trace <file>`: the run, code and inputs behind a file
 - [ ] `dat repeat <run>`: compare identical or within a tolerance
+- [ ] measure on builds, tests and simulations of ours how many runs give equal bytes again, and what prevents it. Copying less by [recipes](MODEL.md#confirmed-by-its-recipe) pays only for these
 
 Done when a test program cannot read an undeclared file by any path, including links,
 open file descriptors and child processes.
