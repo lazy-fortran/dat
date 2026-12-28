@@ -265,7 +265,7 @@ the disk.
 | answers | how was this computed? | where was it interrupted? |
 | lifetime | permanent | until the next image |
 
-On Linux, CRIU can do this for programs on one machine. GPU memory, connections to other
+The [architecture](https://github.com/lazy-fortran/.github/blob/main/ARCHITECTURE.md#stop-move-continue) says who saves and how a job moves to another machine. On Linux, CRIU can do this for programs on one machine. GPU memory, connections to other
 machines and files changed since then need separate treatment. dat can use CRIU for long runs.
 In FortOS it becomes a property of the whole system: memory is the fastest layer of the store,
 and a power failure loses the time since the last image.

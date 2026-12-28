@@ -151,6 +151,35 @@ The same thought applies to everything, not only to disks:
 Example: 1,000 nodes that each fail once in five years give `M` = 1.8 days. If an image costs one minute, the best interval
 is 1.2 hours.
 
+### Confirmed by its recipe
+
+A copy at a second place protects a value against the loss of the first one. For a value with a recipe there is a cheaper way:
+
+```text
+copy      confirmed when the value stands at two places          S bytes sent
+recipe    confirmed when recipe, inputs and hash stand at two    some kB sent, the value stays at one
+```
+
+If the only copy is lost, the task runs again. The hash shows whether the result is the same. The recipe suffices only if all of this holds:
+
+1. every input survives the same failure, as a value at two places or by a recipe of its own that ends in such values
+2. the task saw only its inputs (law 2)
+3. a repetition has already given equal bytes with this program and kind of processor
+4. computing again costs less than copying, both times weighted: `S / B` always, against `q t_run` for the probability `q` of a loss in the period
+
+```text
+100 GB over 1 GB/s: 100 s for each value.   t_run = 1 h, q = 0.01 % in the days of use: 0.4 s on average
+```
+
+- The most that a chain of recipes may need after a failure is a limit of the project, by default ten minutes. Before a chain gets longer, one value in it is copied. Copies for the archive follow later when the link is free.
+- The same choice serves reading: a machine that needs a value fetches it or computes it, whichever is faster.
+- It saves the transfer of data and not the order of names. The change of a name is still confirmed by the log.
+- It never holds for [originals](#originals). Input is copied before it counts as confirmed.
+
+[Spark](https://www.usenix.org/system/files/conference/nsdi12/nsdi12-final138.pdf) recovers lost data in memory from the operations that made them, and copies them when the chain grows long.
+[Nectar](https://www.usenix.org/legacy/event/osdi10/tech/full_papers/Gunda.pdf) replaced data in a data center by the programs that made them. Both work for programs written for them. Here it is planned for every confined run,
+and it also decides when a write counts as confirmed.
+
 ## 6. Keep, recompute, protect
 
 Storing, computing, waiting and losing are costs in the same unit. For each value the system compares the forms
