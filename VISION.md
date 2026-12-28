@@ -86,7 +86,9 @@ Movement between the layers:
 
 - **RAM first.** What is in RAM is read from there. New data stay there as long as they fit.
 - **Down by value.** Results of runs go to disk at once and count as finished only then.
-  Compiled code goes to disk when it is used a second time. Scratch data stay in RAM.
+  Compiled code goes to disk when it is used a second time.
+- **Memory is only a cache.** Every layer in RAM, scratch data included, has a limit and an SSD below it. At the limit the data
+  used longest ago move down, and a program that writes faster than that waits. Only a full SSD is reported as full.
 - **Further down** in the background: second copy, hard disk, tape.
 - **Up** in advance, because the dependency graph shows what the next run will read.
 - **Compute goes to the data** if moving the data takes longer.
@@ -252,7 +254,8 @@ The rule is 3-2-1-1-0: three copies, two kinds of media, one elsewhere, one that
 changed, zero errors in test restores.
 
 Source code stays in git, large files outside. git-LFS and existing HDF5, NetCDF and Zarr
-files are read as they are. dat adds no new file format and no new file system.
+files are read as they are. dat adds no new file format. On Linux its
+folders are mounted through FUSE (file systems as programs), and what lies on the disk is the store.
 
 ## 10. Saved state
 
