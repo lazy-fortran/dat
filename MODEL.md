@@ -205,7 +205,18 @@ reproduced the value and nobody has marked it as permanent. `n` and `q` are esti
 
 ### Originals
 
-An *original* has no recipe that gives the same bytes: a measurement, what a person wrote, the answer of a language model, what came from a network. Doing the work again gives something else, and an idea may not come twice.
+An *original* came into the system from outside. What is made inside has a recipe. One mark says that a value is an original, with a note of where it came from:
+
+| From | Lost, it is |
+|---|---|
+| a person | made again with effort, an idea perhaps never |
+| a language model | similar at best. With fixed version, seed and hardware it can become a recipe, once a repetition has proved it |
+| a network | fetched again if the source still exists |
+| a device, such as an experiment | often gone, since the moment is over |
+| chance and time | a few bytes in the record. With seed and start time recorded, a simulation has a recipe |
+
+What a program receives and never writes to a file is not kept. The result of a run that had access to the network is therefore an original itself.
+
 
 - The system never drops the last copy of an original. Only a person does.
 - `V` is the work to make something equally good: the time of the person, the price of the model. It decides the number of copies and not whether the original stays.
