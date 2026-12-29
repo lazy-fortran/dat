@@ -1,6 +1,6 @@
 # From USB stick to data center
 
-One program and one [format](https://github.com/lazy-fortran/fortstore/blob/main/FORMAT.md) serve a stick, a laptop, a team and a data center. [MODEL.md](MODEL.md) gives the common model of places, cost and failure,
+One program and one [format](https://github.com/lazy-fortran/fortstor/blob/main/FORMAT.md) serve a stick, a laptop, a team and a data center. [MODEL.md](MODEL.md) gives the common model of places, cost and failure,
 [DESIGN.md](DESIGN.md) the steps on one machine. This document adds several machines, several writers and rights. State: designed, not built.
 
 ## Core
@@ -233,7 +233,7 @@ Each step works by itself and keeps all limits above.
 
 | Step | Result |
 |---|---|
-| 1 | a store that survives power cuts and damaged start records, with history and compression, in this repository |
+| 1 | a store that survives power cuts and damaged start records, with history and compression, in [fortstor](https://github.com/lazy-fortran/fortstor) |
 | 2 | encrypted copy off site that cannot be deleted from here, test of its return, `dat check` for copies and age |
 | 3 | `dat serve`: a folder shared by two machines, sharing by keys |
 | 4 | three and five machines with Raft, claims, repair, replacement of a version without a stop |
