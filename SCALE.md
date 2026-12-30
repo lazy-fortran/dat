@@ -235,12 +235,14 @@ Each step works by itself and keeps all limits above.
 |---|---|
 | 1 | a store that survives power cuts and damaged start records, with history and compression, in [fortstor](https://github.com/lazy-fortran/fortstor) |
 | 2 | encrypted copy off site that cannot be deleted from here, test of its return, `dat check` for copies and age |
-| 3 | `dat serve`: a folder shared by two machines, sharing by keys |
+| 3 | `dat serve`, as a library to which programs add tasks, addresses and pages of their own. First a [search engine](https://github.com/lazy-fortran/.github/blob/main/ARCHITECTURE.md#first-service), then a folder shared by two machines, sharing by keys |
 | 4 | three and five machines with Raft, claims, repair, replacement of a version without a stop |
 | 5 | records of runs, tasks run where their data are, cost decides what is kept, copied or computed again |
 | 6 | tables and SQL, MCP, a cache with the basic commands of Redis |
 | 7 | object storage as a place for the log, S3 as a view |
 | 8 | login, rights, trace, storage periods, shares of speed |
 | 9 | parity, full text and vectors, measurements for operation, review by an outside security firm |
+
+The search engine takes parts of later steps forward: claims from 4, object storage as a place for packs from 7, login and rights from 8. It does not need Raft, since one machine orders its names.
 
 Blocks as a device follow only if a user needs them.
