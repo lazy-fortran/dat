@@ -135,7 +135,7 @@ contains
         call check(maxval(shared%highest) == 8000, 'and no number is given twice')
         call counters_tick(shared%counters)
         call counters_json(shared%counters, json)
-        call check(json == '{"claims":{"value":8000,"rate":4000.0},"height":{"value":7}}', 'as JSON '//json)
+        call check(json == '{"claims":{"value":8000,"rate":8000.0},"height":{"value":7}}', 'as JSON '//json)
         call counter_history_json(shared%counters, 'claims', .false., json, is_there)
         call check(json == '{"step":1,"values":[ 0,8000]}' .and. is_there, 'the last seconds '//json)
         call counter_history_json(shared%counters, 'claim', .false., json, is_there)
@@ -147,6 +147,13 @@ contains
         call check(index(json, '"rate":0.0') > 0, 'nothing happens any more '//json)
         call counter_history_json(shared%counters, 'claims', .true., json, is_there)
         call check(json == '{"step":60,"values":[8000]}', 'the last minutes '//json)
+        deallocate (shared)
+        allocate (shared)
+        shared%place = counter_new(shared%counters, 'claims', COUNTER)
+        call counter_set(shared%counters, shared%place, 500_int64)
+        call counters_tick(shared%counters)
+        call counters_json(shared%counters, json)
+        call check(json == '{"claims":{"value":500,"rate":0.0}}', 'what was there before the start is no rate '//json)
         deallocate (shared)
     end subroutine by_threads
 
