@@ -5,7 +5,7 @@ Each step is useful by itself. [DESIGN.md](DESIGN.md) explains the terms and
 
 ## 1. Safe storage (done)
 
-- [x] store results by hash in the store of [fx](https://github.com/lazy-fortran/fx), so that
+- [x] store results by hash in the store of [fortsched](https://github.com/lazy-fortran/fortsched), so that
       two runs with equal file names are both kept
 - [x] make `dat push` and `dat pull` fail if any file was not copied
 - [x] start a new entry in the laboratory notebook eLabFTW for each new run
@@ -47,7 +47,7 @@ writing notes by hand.
 - [ ] reuse of results from confined runs, early stop at equal output
 - [ ] `dat watch`: compute stale results in the background, with time limit and budget
 - [ ] classes interactive, normal, background, with a pool shared with fo
-      ([fx](https://github.com/lazy-fortran/fx))
+      ([fortsched](https://github.com/lazy-fortran/fortsched))
 - [ ] background work without a trigger: check hashes, repeat old runs
 
 Done when an edit makes exactly the affected results stale, and background work does not
@@ -63,7 +63,7 @@ measurably slow interactive work.
 - [ ] Slurm jobs, with the restriction on every MPI rank
 - [ ] packing of small files for tape and network
 - [ ] fetch in advance for the next runs
-- [ ] description of places and links with measured latency, bandwidth, price and failure rate (`dat probe`), in fx
+- [ ] description of places and links with measured latency, bandwidth, price and failure rate (`dat probe`), in fortsched
 - [ ] choice of source and place by [cost](MODEL.md#4-cost), with `dat where` for the reason
 - [ ] proposal to keep, recompute or copy by the [cost of storage, use and loss](MODEL.md#6-keep-recompute-protect)
 
@@ -95,9 +95,9 @@ site or obtain a key.
 All data lie in [fortstor](https://github.com/lazy-fortran/fortstor), a library of its own. [Storage](https://github.com/lazy-fortran/.github/blob/main/STORAGE.md) says who does what.
 
 - [ ] fortstor keeps a store in an ordinary folder, beside the one on a bare disk
-- [ ] the commands of dat use this store. Remotes of rclone stay usable until fortstor offers the same. Runs in the store of fx are copied once, then that way is removed
-- [ ] [fx](https://github.com/lazy-fortran/fx) keeps tasks, dependencies and file watching and gives up its own store. It asks for values and names through the four operations, and the program that uses fx supplies the store. dat uses fx, so fx must not depend on dat
-- [ ] [fo](https://github.com/lazy-fortran/fo) supplies this store to fx. Results of builds then carry their cost, are shared between machines and leave a full disk first
+- [ ] the commands of dat use this store. Remotes of rclone stay usable until fortstor offers the same. Runs in the store of fortsched are copied once, then that way is removed
+- [ ] [fortsched](https://github.com/lazy-fortran/fortsched) keeps tasks, dependencies and file watching and gives up its own store. It asks for values and names through the four operations, and the program that uses fortsched supplies the store. dat uses fortsched, so fortsched must not depend on dat
+- [ ] [fo](https://github.com/lazy-fortran/fo) supplies this store to fortsched. Results of builds then carry their cost, are shared between machines and leave a full disk first
 - [ ] MCP server over the same functions as the command, through [fortmcp](https://github.com/lazy-fortran/fortmcp)
 - [ ] results of [fortcache](https://github.com/lazy-fortran/fortcache) lie in this store, only its key of a compiler call stays there
 

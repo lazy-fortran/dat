@@ -8,9 +8,9 @@ module dat_commands
         place_store_record, place_read_record, place_restore_files, &
         place_list_records, place_finish, write_text
     use fortstd_string, only: string_t
-    use fx_cache_fs, only: cache_unlink
-    use fx_immutable_manifest, only: immutable_id_valid
-    use fx_proc, only: proc_file_read
+    use fortsched_cache_fs, only: cache_unlink
+    use fortsched_immutable_manifest, only: immutable_id_valid
+    use fortsched_proc, only: proc_file_read
     implicit none
     private
 

@@ -1,17 +1,17 @@
 module dat_tree
-    !! Stores a directory in a store of fx and restores it.
+    !! Stores a directory in a store of fortsched and restores it.
     use dat_system, only: is_link
     use fortstd_system, only: file_is_program
-    use fx_immutable_batch, only: immutable_batch_t, immutable_batch_begin, &
+    use fortsched_immutable_batch, only: immutable_batch_t, immutable_batch_begin, &
         immutable_batch_put_file, immutable_batch_commit, immutable_batch_end
-    use fx_immutable_store, only: immutable_store_t, immutable_store_init, &
+    use fortsched_immutable_store, only: immutable_store_t, immutable_store_init, &
         immutable_store_hash_file, immutable_store_put_blob, &
         immutable_tree_entry_t, IMMUTABLE_OK, IMMUTABLE_IO_ERROR, &
         IMMUTABLE_INVALID, &
         IMMUTABLE_BLOB, IMMUTABLE_TREE, IMMUTABLE_MATERIALIZE_AUTO
-    use fx_immutable_tree, only: immutable_store_put_tree, &
+    use fortsched_immutable_tree, only: immutable_store_put_tree, &
         immutable_store_materialize_tree
-    use fx_proc, only: proc_scan_dirs, proc_scan_files
+    use fortsched_proc, only: proc_scan_dirs, proc_scan_files
     implicit none
     private
 
@@ -179,7 +179,7 @@ contains
         entry%mode = mode
     end function tree_entry
 
-    !! Restore a directory as dest, which must not exist yet. fx checks every
+    !! Restore a directory as dest, which must not exist yet. fortsched checks every
     !! hash and publishes dest only when it is complete.
     subroutine tree_restore(store_root, tree_id, dest, error)
         character(len=*), intent(in) :: store_root, tree_id, dest

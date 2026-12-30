@@ -3,8 +3,8 @@ module dat_test
     use, intrinsic :: iso_c_binding, only: c_int, c_null_char
     use dat_commands, only: dat_run
     use fortstd_string, only: string_t
-    use fx_cache_fs, only: cache_ensure_dir
-    use fx_proc, only: proc_exec_silent, proc_file_read, proc_file_write, proc_pid
+    use fortsched_cache_fs, only: cache_ensure_dir
+    use fortsched_proc, only: proc_exec_silent, proc_file_read, proc_file_write, proc_pid
     use dat_test_ffi, only: c_chdir, c_setenv
     use fortstd_status, only: status_t
     use fortstd_system, only: file_set_permissions, link_create

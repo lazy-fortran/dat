@@ -7,8 +7,8 @@ program test_runs
     use fortstd_system, only: file_is_program, folder_list
     use fortstd_status, only: status_t
     use fortstd_string, only: string_list_t
-    use fx_cache_fs, only: cache_ensure_dir
-    use fx_proc, only: proc_scan_files
+    use fortsched_cache_fs, only: cache_ensure_dir
+    use fortsched_proc, only: proc_scan_files
     implicit none
     type(test_suite_t) :: s
 

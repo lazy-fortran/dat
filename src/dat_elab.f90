@@ -4,8 +4,8 @@ module dat_elab
     use dat_entry, only: entry_t, entry_has, entry_set, entry_text, entry_value, &
         json_quote
     use dat_place, only: write_text
-    use fx_cache_fs, only: cache_unlink
-    use fx_proc, only: proc_exec, proc_result_t, proc_tmpfile
+    use fortsched_cache_fs, only: cache_unlink
+    use fortsched_proc, only: proc_exec, proc_result_t, proc_tmpfile
     implicit none
     private
 

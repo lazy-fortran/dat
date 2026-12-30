@@ -6,7 +6,7 @@ program test_entry
     use fortstd_test, only: test_suite_t, test_suite_init, test_assert, &
         test_assert_equal_int, test_assert_equal_str, test_suite_summary, &
         test_suite_exit
-    use fx_cache_fs, only: cache_ensure_dir
+    use fortsched_cache_fs, only: cache_ensure_dir
     implicit none
     type(test_suite_t) :: s
     character(len=4096) :: name
@@ -143,7 +143,7 @@ contains
     end subroutine sent
 
     function own_pid() result(text)
-        use fx_proc, only: proc_pid
+        use fortsched_proc, only: proc_pid
         character(len=:), allocatable :: text
         character(len=16) :: number
 

@@ -4,7 +4,7 @@ A program names data and work, not the place of either. The system decides where
 where work runs, across processor cache, GPU, disk, cluster and cloud. This changes time, cost
 and risk, never the validity of the result. Everything it decides can be looked up and overruled.
 
-The model is the common basis of fx, fo, dat and FortOS. [VISION.md](VISION.md) shows what it is used
+The model is the common basis of fortsched, fo, dat and FortOS. [VISION.md](VISION.md) shows what it is used
 for, and the [architecture](https://github.com/lazy-fortran/.github/blob/main/ARCHITECTURE.md) the borders between the parts. State: design. Section 10 says what exists.
 
 ## 1. Machines are places and links
@@ -389,7 +389,7 @@ Nearly everything of daily use is therefore possible on Linux and is built there
 | [Forty](https://github.com/lazy-fortran/forty) and [FortShell](https://github.com/lazy-fortran/fortshell) | talking to both and seeing results. All of it also works in a terminal and through MCP |
 | [FortOS](https://github.com/lazy-fortran/fortos/blob/main/DESIGN.md) | the same as a complete system |
 
-Below them lies [fx](https://github.com/lazy-fortran/fx), a library for tasks, claims, budgets and the choice
+Below them lies [fortsched](https://github.com/lazy-fortran/fortsched), a library for tasks, claims, budgets and the choice
 of a place. It knows no store: the program that uses it supplies values and names. Machines that share data run one service, `dat serve`, with the
 store and these tasks, so that fo and dat do not compete. A single machine needs none.
 
@@ -398,7 +398,7 @@ FortOS thus consists of a kernel and a base above it, and the base also runs on 
 ```text
 fo        dat        Forty, FortShell, other programs
 -----------------------------------------------------
-base: tasks, claims, budgets                     fx
+base: tasks, claims, budgets                     fortsched
       store, names, places, tables               dat, its library
 -----------------------------------------------------
 system module for Linux     system module for FortOS
@@ -421,8 +421,8 @@ FortOS appears in three forms:
 The kernel also runs as an ordinary Linux process. This serves its development and is not offered to users,
 because it protects nothing that Linux does not protect already.
 
-State: fx has values, tasks and results and is used by fo and dat, by fo also with a shared store in the network. fo has a resident process of its own, which
-[moves to fx](https://github.com/lazy-fortran/fx/issues/113). Names, places, links and cost are open. The kernel of FortOS is a shell.
+State: fortsched has values, tasks and results and is used by fo and dat, by fo also with a shared store in the network. fo has a resident process of its own, which
+[moves to fortsched](https://github.com/lazy-fortran/fortsched/issues/113). Names, places, links and cost are open. The kernel of FortOS is a shell.
 
 ## 11. Origin and limits
 
