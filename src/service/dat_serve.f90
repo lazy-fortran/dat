@@ -227,6 +227,7 @@ contains
         service%events(modulo(service%n_events, EVENTS_KEPT))%time = now
         service%events(modulo(service%n_events, EVENTS_KEPT))%text = text
         write (error_unit, '(a)') text
+        flush (error_unit)                 ! else a log gets it when the program ends, or never
         call lock_give(service%lock)
         call json_escape_into(text, safe)
         write (seconds, '(i0)') now
