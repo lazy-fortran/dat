@@ -11,7 +11,7 @@ module dat_sealed_vault
     use fortstd_parallel, only: lock_give, lock_t, lock_take
     use fortstd_status, only: status_fail, status_t, STD_ERR_ARGUMENT, STD_ERR_FORMAT, STD_ERR_NOT_FOUND
     use fortstd_string, only: string_list_t
-    use fortstd_system, only: file_exists, file_read_all, file_write_all, folder_create, folder_exists, folder_list, &
+    use fortstd_system, only: file_exists, file_read_all, file_remove, file_write_all, folder_create, folder_exists, folder_list, &
         random_bytes
     use dat_vault, only: vault_t
     use gcm, only: gcm_key, open_bytes, seal_bytes, start_gcm
@@ -64,9 +64,24 @@ contains
         end if
         call start_gcm(vault%key, bytes_of(secret))
         secret(:) = ' '
+        call remove_halves(folder)
         vault%folder = folder
         vault%is_open = .true.
     end subroutine sealed_vault_open
+
+    subroutine remove_halves(folder)
+        !! What a program left that was killed while it wrote.
+        character(len=*), intent(in) :: folder
+        type(string_list_t) :: names
+        integer, allocatable :: kinds(:)
+        type(status_t) :: status
+        integer :: k
+
+        call folder_list(folder, names, kinds, status)
+        do k = 1, names%n
+            if (index(names%items(k)%s, ENDING//'.tmp-') > 0) call file_remove(folder//'/'//names%items(k)%s, status)
+        end do
+    end subroutine remove_halves
 
     subroutine look_for_texts(folder, has_texts, status)
         character(len=*), intent(in) :: folder
