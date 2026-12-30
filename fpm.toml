@@ -28,3 +28,8 @@ fortweb = { git = "https://github.com/lazy-fortran/fortweb.git", rev = "4cd806d9
 name = "dat"
 source-dir = "app"
 main = "main.f90"
+
+[[example]]
+name = "dat-example"
+source-dir = "example"
+main = "example.f90"
