@@ -92,11 +92,10 @@ site or obtain a key.
 
 ## One store
 
-- [ ] [fortstore](https://github.com/lazy-fortran/fortstore), the store of FortOS, moves into this repository with its history and becomes the folder `store`. It stays usable by itself, without the rest of dat
-- [ ] a store in files beside the one on a bare disk
-- [ ] compression as one more kind of record. Stores that exist stay readable
-- [ ] cutting of large files into pieces in machine language, since it limits saving to about 120 MB/s
-- [ ] the commands of dat use this store. Runs in the store of fortsched are copied once, then that way is removed
+All data lie in [fortstor](https://github.com/lazy-fortran/fortstor), a library of its own. [Storage](https://github.com/lazy-fortran/.github/blob/main/STORAGE.md) says who does what.
+
+- [ ] fortstor keeps a store in an ordinary folder, beside the one on a bare disk
+- [ ] the commands of dat use this store. Remotes of rclone stay usable until fortstor offers the same. Runs in the store of fortsched are copied once, then that way is removed
 - [ ] [fortsched](https://github.com/lazy-fortran/fortsched) keeps tasks, dependencies and file watching and gives up its own store. It asks for values and names through the four operations, and the program that uses fortsched supplies the store. dat uses fortsched, so fortsched must not depend on dat
 - [ ] [fo](https://github.com/lazy-fortran/fo) supplies this store to fortsched. Results of builds then carry their cost, are shared between machines and leave a full disk first
 - [ ] MCP server over the same functions as the command, through [fortmcp](https://github.com/lazy-fortran/fortmcp)

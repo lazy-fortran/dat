@@ -294,8 +294,9 @@ There is no second memory and no second system of rights. It finds passages with
 | Part | Section | Project |
 |---|---|---|
 | compile, test, Gremlin | 5, 6 | [fo](https://github.com/lazy-fortran/fo) |
-| [model](MODEL.md) of places and links, store, RAM layer, action cache, graph, watching, [pool of one machine](https://github.com/lazy-fortran/fortsched/issues/113), [large objects](https://github.com/lazy-fortran/fortsched/issues/114) | 1, 2, 5, 7 | [fortsched](https://github.com/lazy-fortran/fortsched) |
-| runs, live results, data layers, copies, access, saved state on Linux | 2, 4-7, 9, 10 | dat |
+| [model](MODEL.md) of places and links, RAM layer, action cache, graph, watching, [pool of one machine](https://github.com/lazy-fortran/fortsched/issues/113), [large objects](https://github.com/lazy-fortran/fortsched/issues/114) | 1, 2, 5, 7 | [fortsched](https://github.com/lazy-fortran/fortsched) |
+| [storage](https://github.com/lazy-fortran/.github/blob/main/STORAGE.md): contents, names, history, data layers, copies | 1, 2, 4 | [fortstor](https://github.com/lazy-fortran/fortstor) |
+| runs, live results, access, saved state on Linux | 2, 4-7, 9, 10 | dat |
 | parallel language features, the compiler for Linux and FortOS | 8 | [ffc](https://github.com/lazy-fortran/ffc) |
 | [what a person sees](https://github.com/lazy-fortran/fortshell/issues/9) | 6 | [FortShell](https://github.com/lazy-fortran/fortshell) |
 | [voice](https://github.com/lazy-fortran/forthost/issues/5), agents in applications | 11 | [forthost](https://github.com/lazy-fortran/forthost) |
