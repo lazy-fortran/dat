@@ -79,6 +79,55 @@ They are therefore not readable under their names in `DAT_DATA`: use `dat pull <
 | `DAT_DATA` | long-term storage, an existing directory or an rclone remote such as `nextcloud:data`. Default `/proj/plasma` |
 | `ELAB_URL`, `ELAB_KEY` | optional: address and key of an [eLabFTW](https://www.elabftw.net/) laboratory notebook. If both are set, each run gets an experiment there. Needs curl |
 
+## Service for other programs
+
+A program that depends on dat gets a web service to which it adds its own pages and
+tasks. [`example/`](example) is a small one with a login and live numbers.
+
+```fortran
+type(service_t), target, save :: service
+type(work_t), target, save :: work
+
+call settings_read(settings, 'example.conf', status)
+call serve_page(service, 'GET', '/pages/*', show_page, role='reader', in_worker=.true.)
+call serve_open(service, 'example', '1.0', settings, status)
+...                                                 ! what takes long, such as opening a store
+call serve_work(service, work, crawl_some, c_null_ptr, status, threads=4, share=0.5)
+call serve_run(service, status)                     ! until systemd, launchd, Windows or a person stops it
+
+subroutine show_page(visit, exchange)               ! several threads call it
+    type(visit_t), intent(inout) :: visit           ! who asks, and the rest of the path
+    type(exchange_t), intent(inout) :: exchange     ! request and answer of fortweb
+
+    call exchange%reply(200, 'text/plain', visit%who%name//' reads '//visit%rest)
+end subroutine show_page
+```
+
+| Module | Contents |
+|---|---|
+| `dat_serve` | pages, background work, health, events, clean stop |
+| `dat_accounts`, `dat_access` | users with roles, invitations, sessions, keys for programs |
+| `dat_vault`, `dat_sealed_vault` | where accounts lie: one small interface, and encrypted files behind it |
+| `dat_counters` | numbers with their rate, the last 10 minutes and the last day |
+| `dat_claims` | a claim on a name for some seconds, with a number that only grows |
+| `dat_work` | threads with a share of the time, less of it while answers are late |
+| `dat_settings`, `dat_guard` | settings from a file, limits for attempts |
+
+- `/health` answers from the first moment, also while the program starts. `/ready` says
+  whether people can be sent there.
+- `POST /api/login` with name and password opens a session. The other addresses below
+  `/api` are for accounts, keys, invitations, counters and events, and `/api/live` sends
+  counters and events as they come.
+- A program sends its key as `Authorization: Bearer KEY`.
+- The first start writes an invitation for the administrator to `first-invitation` in the
+  folder of the setting `data`.
+- TLS is left to a proxy on the same computer. Set `proxy = yes` and `origin`, and let the
+  proxy pass `Host` and `X-Forwarded-For`.
+- Programs need the compiler flag `-frecursive`, since pages run in several threads.
+
+Settings: `address`, `port`, `data`, `key`, `origin`, `https`, `proxy`, `login-path`, `loops`,
+`workers`, `connections`, `late-milliseconds`, `longest-claim`, `patience`.
+
 ## Related projects
 
 [fo](https://github.com/lazy-fortran/fo) builds and tests Fortran code. dat runs
