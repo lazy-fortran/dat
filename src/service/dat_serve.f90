@@ -42,17 +42,19 @@ module dat_serve
 
 contains
 
-    subroutine serve_page(service, method, path, page, role, in_worker, most_body, early)
+    subroutine serve_page(service, method, path, page, role, in_worker, most_body, early, is_bulk)
         !! Before `serve_open`. A path with "*" at its end also stands for all
         !! that begin like it. Everybody may see the page without a role,
         !! whoever has a login for "*". A page that waits for a disk or
         !! computes needs `in_worker`. `early` is called before the body
         !! arrives, and can take it in pieces with `exchange%flow`.
+        !! Nobody waits for an answer that `is_bulk`, so that work in the
+        !! background does not make way for it.
         type(service_t), intent(inout) :: service
         character(len=*), intent(in) :: method, path
         procedure(page_work) :: page
         character(len=*), intent(in), optional :: role
-        logical, intent(in), optional :: in_worker
+        logical, intent(in), optional :: in_worker, is_bulk
         integer(int64), intent(in), optional :: most_body
         procedure(page_work), optional :: early
         type(route_t), allocatable :: more(:)
@@ -74,6 +76,7 @@ contains
             route%role = ''
             if (present(role)) route%role = role
             if (present(in_worker)) route%in_worker = in_worker
+            if (present(is_bulk)) route%is_bulk = is_bulk
             if (present(most_body)) route%most_body = most_body
             route%page => page
             if (present(early)) route%early => early

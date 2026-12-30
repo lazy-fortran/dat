@@ -11,6 +11,7 @@ module serve_cases
     use fortstd_system, only: file_write_all, folder_create_temporary, folder_remove_tree, time_sleep
     use fortstd_test, only: test_assert, test_suite_exit, test_suite_init, test_suite_summary, test_suite_t
     use fortweb_fetch
+    use fortweb_hub, only: hub_numbers, web_delay, web_numbers_t
     implicit none
 
     integer(int64), parameter :: SECOND = 1000000000
@@ -96,6 +97,7 @@ contains
         call serve_page(service, 'GET', '/echo/*', page_echo)
         call serve_page(service, 'GET', '/echo/reader', page_echo, role='reader')
         call serve_page(service, 'GET', '/slow', page_slow, in_worker=.true.)
+        call serve_page(service, 'GET', '/bulk', page_slow, in_worker=.true., is_bulk=.true.)
         call serve_page(service, 'POST', '/upload', page_echo, role='writer', most_body=10000000_int64)
         call serve_open(service, 'test', '1', settings, status, vault=vault)
         call check(status%ok(), 'opened')
@@ -265,7 +267,24 @@ contains
         call ask('GET', '/api/events', code)
         call check(index(answer%body, '"text":"something <new>"') > 0, 'events')
         call live()
+        call check(slowest_of('/bulk') < SECOND/2, 'a page in bulk makes no delay')
+        call check(slowest_of('/slow') >= SECOND, 'another one does')
     end subroutine numbers
+
+    integer(int64) function slowest_of(path)
+        !! Nanoseconds, as the work in the background sees it.
+        character(len=*), intent(in) :: path
+        type(web_numbers_t) :: before, after
+        integer :: code
+
+        call hub_numbers(service%hub, before)
+        call ask('GET', path, code)
+        call check(code == 200, path)
+        call time_sleep(SECOND/5)
+        call hub_numbers(service%hub, after)
+        after%delays = after%delays - before%delays
+        slowest_of = web_delay(after, 1.0)
+    end function slowest_of
 
     subroutine live()
         !! The stream has no end, so its beginning has to do.
