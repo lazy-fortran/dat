@@ -28,7 +28,7 @@ object        a piece addressed by its hash
 
 These are four views of one set of pieces, not four storage systems on top of each other. Tables with SQL, key and value, arrays
 and search by words and meaning are further views of the same pieces
-(one store, many views).
+([one store, many views](https://github.com/lazy-fortran/fortstor/blob/main/DESIGN.md#one-store-many-views)).
 Three identities stay apart:
 
 | Identity | Example | Property |
@@ -287,7 +287,7 @@ The text an agent can hold at once is a small, fast memory layer with the same r
 A summary may replace its source only if a link leads back to it. The agent works in the same
 store, with the same records and under the same policy as a person, usually with fewer rights.
 There is no second memory and no second system of rights. It finds passages with their source and age through the
-search of the store.
+[search](https://github.com/lazy-fortran/fortstor/blob/main/DESIGN.md#search) of the store.
 
 ## 12. Owners
 
