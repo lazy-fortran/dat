@@ -199,6 +199,7 @@ contains
         call check(who%name == 'ann' .and. who%has('reader'), 'and keys')
         call session_begin(after, 'ann', GOOD, session, status)
         call check(status%ok(), 'and passwords')
+        call accounts_keep(after, status, .true.)
         call session_end(after, session)
         call accounts_open(third, vault, status)
         call session_who(third, session, who)
