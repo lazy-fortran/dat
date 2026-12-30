@@ -409,7 +409,7 @@ The system module, the [system interface](https://github.com/lazy-fortran/fortst
 It has two implementations with the same tests. fo and dat do not know on which one they run, and are programs on the
 base, not parts of the operating system. Base and kernel stay in separate repositories, because the base has users without
 the kernel. The store with its tables is a program on both systems and never part of a kernel
-(as in FortOS). The interface between them has a version.
+([design](https://github.com/lazy-fortran/fortstor/blob/main/DESIGN.md)). The interface between them has a version.
 
 FortOS appears in three forms:
 
