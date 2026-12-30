@@ -154,7 +154,7 @@ is complete. dat therefore *confines* a run: the program can read only what was 
 | lifetime | weeks, limited by size | years |
 | after loss | computed again without notice | may cost a week, so written to disk at once |
 
-The library [fx](https://github.com/lazy-fortran/fx) holds what both need: store, RAM layer
+The library [fortsched](https://github.com/lazy-fortran/fortsched) holds what both need: store, RAM layer
 above the disk, cache of action results, dependency graph, file watching, safe removal.
 fo and dat add only their own rules.
 
@@ -228,8 +228,8 @@ There are three levels, each with one owner:
 | Level | Scheduler |
 |---|---|
 | inside a program | OpenMP, MPI, GPU runtime |
-| on one machine | one pool in fx, shared by fo and dat |
-| on several machines | fx, or Slurm where it exists. One of both owns a machine. fx understands the usual commands of Slurm, so scripts stay |
+| on one machine | one pool in fortsched, shared by fo and dat |
+| on several machines | fortsched, or Slurm where it exists. One of both owns a machine. fortsched understands the usual commands of Slurm, so scripts stay |
 
 ## 8. Parallelism
 
@@ -294,7 +294,7 @@ There is no second memory and no second system of rights. It finds passages with
 | Part | Section | Project |
 |---|---|---|
 | compile, test, Gremlin | 5, 6 | [fo](https://github.com/lazy-fortran/fo) |
-| [model](MODEL.md) of places and links, store, RAM layer, action cache, graph, watching, [pool of one machine](https://github.com/lazy-fortran/fx/issues/113), [large objects](https://github.com/lazy-fortran/fx/issues/114) | 1, 2, 5, 7 | [fx](https://github.com/lazy-fortran/fx) |
+| [model](MODEL.md) of places and links, store, RAM layer, action cache, graph, watching, [pool of one machine](https://github.com/lazy-fortran/fortsched/issues/113), [large objects](https://github.com/lazy-fortran/fortsched/issues/114) | 1, 2, 5, 7 | [fortsched](https://github.com/lazy-fortran/fortsched) |
 | runs, live results, data layers, copies, access, saved state on Linux | 2, 4-7, 9, 10 | dat |
 | parallel language features, the compiler for Linux and FortOS | 8 | [ffc](https://github.com/lazy-fortran/ffc) |
 | [what a person sees](https://github.com/lazy-fortran/fortshell/issues/9) | 6 | [FortShell](https://github.com/lazy-fortran/fortshell) |
@@ -310,7 +310,7 @@ State in December 2026:
 | RAM layer above disk, action cache, graph, watching | in use by fo |
 | complete runs stored by hash, listed and restored | in use by dat |
 | Gremlin for tests | in use |
-| pool of one machine | in fo for Gremlin only, to be shared through fx |
+| pool of one machine | in fo for Gremlin only, to be shared through fortsched |
 | shared store for compiled code over the network | in use by fo |
 | recorded and confined runs, live results | designed |
 | pieces of large files, data layers beyond the local disk, copies, tape | planned |

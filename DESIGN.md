@@ -86,16 +86,16 @@ Each cache belongs to the program that knows when its content is valid.
 |---|---|---|
 | CPU cache, GPU memory | arrays in the inner loop | the program and its compiler |
 | RAM | recently read files | the operating system |
-| RAM layer of the store | recent objects | fx, on behalf of fo or dat |
+| RAM layer of the store | recent objects | fortsched, on behalf of fo or dat |
 | build cache | compiled modules, test results | fo |
 | object cache on SSD | copies of data objects | dat |
 | scratch, in RAM up to a limit, then on SSD | files of a running job | dat, one directory per run |
 | store on hard disk or S3 | kept objects | dat |
 | archive on tape | packed objects | dat |
 
-fo and dat use the same library [fx](https://github.com/lazy-fortran/fx) with
+fo and dat use the same library [fortsched](https://github.com/lazy-fortran/fortsched) with
 separate stores and rules. fo holds many small entries that change with every edit.
-dat holds few large objects that stay valid for years. fx writes compiled results
+dat holds few large objects that stay valid for years. fortsched writes compiled results
 to disk only when they are used a second time. dat writes results to disk at once,
 because they may have cost days.
 
@@ -171,7 +171,7 @@ memory = "32 GB"
 - The expected run time comes from earlier records of the same program.
 - Background work runs in a control group with low weight and is paused for
   interactive work.
-- fo and dat take their processors from one pool in fx, so that they never overload
+- fo and dat take their processors from one pool in fortsched, so that they never overload
   the machine together.
 - `dat status` shows current, stale, running and waiting results, for people as text and
   for agents as JSON.
@@ -280,9 +280,9 @@ dat is one command without a central server. `dat watch` and the proxy for agent
 only while they are used.
 
 dat is written completely in Fortran. It builds on the library
-[fx](https://github.com/lazy-fortran/fx), which has the store of files by hash, the cache of
+[fortsched](https://github.com/lazy-fortran/fortsched), which has the store of files by hash, the cache of
 results, the dependency graph and file watching. Functions of Linux are called through
-`bind(c)`, the C interface of Fortran. fx itself contains some C for the operating system. dat starts rclone and curl as
+`bind(c)`, the C interface of Fortran. fortsched itself contains some C for the operating system. dat starts rclone and curl as
 separate programs, later also git, ssh and, on clusters, Slurm. Encryption uses an external
 program, and eLabFTW is an optional export.
 
@@ -300,7 +300,7 @@ Tasks when all steps of the roadmap are done:
 
 | Part | Task |
 |---|---|
-| objects | rules for the store of fx |
+| objects | rules for the store of fortsched |
 | runs | record, repeat, trace |
 | confine | restrict files and network |
 | watch | find stale results, order background work |

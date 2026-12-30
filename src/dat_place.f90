@@ -3,13 +3,13 @@ module dat_place
     !! same layout, .dat/store for the files and .dat/runs for the run records.
     use dat_system, only: make_read_only
     use dat_tree, only: tree_store, tree_restore
-    use fx_cache_fs, only: cache_ensure_dir, cache_unlink
-    use fx_immutable_manifest, only: immutable_manifest_parse
-    use fx_immutable_store, only: immutable_store_t, immutable_store_init, &
+    use fortsched_cache_fs, only: cache_ensure_dir, cache_unlink
+    use fortsched_immutable_manifest, only: immutable_manifest_parse
+    use fortsched_immutable_store, only: immutable_store_t, immutable_store_init, &
         immutable_store_put_blob, immutable_store_materialize_blob, &
         immutable_tree_entry_t, IMMUTABLE_OK, IMMUTABLE_TREE, &
         IMMUTABLE_MATERIALIZE_COPY
-    use fx_proc, only: proc_exec, proc_result_t, proc_file_read, proc_file_write, &
+    use fortsched_proc, only: proc_exec, proc_result_t, proc_file_read, proc_file_write, &
         proc_path_is_dir, proc_scan_files, proc_tmpfile
     implicit none
     private
@@ -158,7 +158,7 @@ contains
             args(4) = below(place, RUNS//'/'//run//'.json')
             call run_rclone(args, error)
         else
-            ! fx writes it completely to disk and never replaces a record.
+            ! fortsched writes it completely to disk and never replaces a record.
             call immutable_store_init(files, store_root(place, run), ierr)
             if (ierr == IMMUTABLE_OK) call immutable_store_put_blob(files, draft, &
                 id, ierr)
@@ -333,7 +333,7 @@ contains
             path = store_root(place, run)//'/'//paths(at:at + length - 1)
             at = at + length + 1
             inquire (file=path, exist=exists)
-            ! rclone skips absent files silently. fx accepts read-only files only.
+            ! rclone skips absent files silently. fortsched accepts read-only files only.
             ok = .false.
             if (exists) call make_read_only(path, ok)
             if (ok) cycle
