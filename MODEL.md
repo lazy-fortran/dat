@@ -387,7 +387,7 @@ Nearly everything of daily use is therefore possible on Linux and is built there
 | [fo](https://github.com/lazy-fortran/fo) | code: building and testing |
 | dat | everything else that is run or kept: runs, data, places, rights |
 | [Forty](https://github.com/lazy-fortran/forty) and [FortShell](https://github.com/lazy-fortran/fortshell) | talking to both and seeing results. All of it also works in a terminal and through MCP |
-| [FortOS](https://github.com/lazy-fortran/fortos/blob/main/DESIGN.md) | the same as a complete system |
+| FortOS | the same as a complete system |
 
 Below them lies [fortsched](https://github.com/lazy-fortran/fortsched), a library for tasks, claims, budgets and the choice
 of a place. It knows no store: the program that uses it supplies values and names. Machines that share data run one service, `dat serve`, with the
@@ -409,7 +409,7 @@ The system module, the [system interface](https://github.com/lazy-fortran/fortst
 It has two implementations with the same tests. fo and dat do not know on which one they run, and are programs on the
 base, not parts of the operating system. Base and kernel stay in separate repositories, because the base has users without
 the kernel. The store with its tables is a program on both systems and never part of a kernel
-([design](https://github.com/lazy-fortran/fortos/blob/main/design/STORE.md)). The interface between them has a version.
+(as in FortOS). The interface between them has a version.
 
 FortOS appears in three forms:
 
