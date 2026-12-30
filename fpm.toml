@@ -19,10 +19,10 @@ implicit-external = false
 source-form = "free"
 
 [dependencies]
-fortsched = { git = "https://github.com/lazy-fortran/fortsched.git", rev = "983d163703935ebcbeef566e07836e761af49744" }
-fortstd = { git = "https://github.com/lazy-fortran/fortstd.git", rev = "fc88cbc5a3b66dc4f01b0e8830505efe02612afb" }
-fortstor = { git = "https://github.com/lazy-fortran/fortstor.git", rev = "bc601cf0d051acc0e003ee65faade26b545c70c0" }
-fortweb = { git = "https://github.com/lazy-fortran/fortweb.git", rev = "dc0f441c83a1c8d73c98854e21c07a664251b462" }
+fortsched = { git = "https://github.com/lazy-fortran/fortsched.git", rev = "fb445c6d3e7f2e0b8292cf34245346ae1fc77e90" }
+fortstd = { git = "https://github.com/lazy-fortran/fortstd.git", rev = "6c433d9685202db19f4b3ed5929fa8a38aa0181d" }
+fortstor = { git = "https://github.com/lazy-fortran/fortstor.git", rev = "03b3818be6d99b5d158100614913f62b8c5db724" }
+fortweb = { git = "https://github.com/lazy-fortran/fortweb.git", rev = "df81d440c62904005e15ed43754ec8c5732cf69f" }
 
 [[executable]]
 name = "dat"
@@ -33,3 +33,6 @@ main = "main.f90"
 name = "dat-example"
 source-dir = "example"
 main = "example.f90"
+
+[extra.fo]
+raise-pins = true
