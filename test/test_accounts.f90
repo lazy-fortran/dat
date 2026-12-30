@@ -3,7 +3,8 @@ module account_cases
     use, intrinsic :: iso_fortran_env, only: int64
     use fortstd_parallel, only: background_start, background_t, background_wait
     use fortstd_status, only: status_t, STD_ERR_ARGUMENT, STD_ERR_DENIED, STD_ERR_EXISTS, STD_ERR_FORMAT, STD_ERR_NOT_FOUND
-    use fortstd_system, only: file_read_all, file_remove, file_write_all, folder_create_temporary, folder_remove_tree
+    use fortstd_system, only: file_exists, file_read_all, file_remove, file_write_all, folder_create_temporary, &
+        folder_remove_tree
     use fortstd_test, only: test_assert, test_suite_exit, test_suite_init, test_suite_summary, test_suite_t
     use dat_access
     use dat_accounts
@@ -182,14 +183,14 @@ contains
 
     subroutine after_a_start(vault)
         class(vault_t), intent(in), target :: vault
-        type(accounts_t) :: before, after
+        type(accounts_t) :: before, after, third
         character(len=TOKEN_LENGTH) :: session, key
         type(who_t) :: who
 
         call accounts_open(before, vault, status)
         call session_begin(before, 'ann', GOOD, session, status)
         call key_make(before, 'ann', 'a label with blanks', 'reader', key, status)
-        call accounts_keep(before, status, .true.)
+        ! as after a crash: nothing is tidied up before
         call accounts_open(after, vault, status)
         call check(status%ok(), 'loaded again')
         call session_who(after, session, who)
@@ -198,6 +199,10 @@ contains
         call check(who%name == 'ann' .and. who%has('reader'), 'and keys')
         call session_begin(after, 'ann', GOOD, session, status)
         call check(status%ok(), 'and passwords')
+        call session_end(after, session)
+        call accounts_open(third, vault, status)
+        call session_who(third, session, who)
+        call check(who%name == '', 'a logout holds after a crash')
         call account_remove(after, 'bob', status)
         call session_begin(after, 'bob', 'a third password', session, status)
         call check(.not. status%ok(), 'but nobody who was removed')
@@ -211,6 +216,9 @@ contains
         call folder_create_temporary('dat-accounts-', folder, status)
         call sealed_vault_open(vault, folder//'/vault', folder//'/key', status)
         call check(status%ok(), 'a new vault')
+        call file_write_all(folder//'/vault/accounts.sealed.tmp-0123', 'half of', status)
+        call sealed_vault_open(vault, folder//'/vault', folder//'/key', status)
+        call check(status%ok() .and. .not. file_exists(folder//'/vault/accounts.sealed.tmp-0123'), 'halves are removed')
         call vault%read('nothing', text, is_there, status)
         call check(status%ok() .and. .not. is_there, 'nothing there yet')
         call vault%write('one', 'some secret text', status)

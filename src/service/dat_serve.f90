@@ -140,7 +140,7 @@ contains
         character(len=*), parameter :: ADMIN = 'admin'
 
         call serve_page(service, 'POST', '/api/login', page_login, in_worker=.true.)
-        call serve_page(service, 'POST', '/api/logout', page_logout)
+        call serve_page(service, 'POST', '/api/logout', page_logout, in_worker=.true.)
         call serve_page(service, 'GET', '/api/me', page_me)
         call serve_page(service, 'POST', '/api/accept', page_accept, in_worker=.true.)
         call serve_page(service, 'POST', '/api/password', page_password, '*', in_worker=.true.)

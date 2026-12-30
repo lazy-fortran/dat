@@ -72,6 +72,16 @@ contains
         if (sessions .and. status%ok()) call save_sessions(accounts, status)
     end subroutine accounts_keep
 
+    subroutine save_both(accounts, status)
+        !! The sessions first: after a crash between the two, those that a
+        !! change ended have to be gone, or a thief would keep his.
+        type(accounts_t), intent(inout) :: accounts
+        type(status_t), intent(out) :: status
+
+        call save_sessions(accounts, status)
+        if (status%ok()) call save_people(accounts, status)
+    end subroutine save_both
+
     ! users
 
     subroutine account_invite(accounts, roles, seconds, token, status, user)
@@ -139,7 +149,7 @@ contains
             call name_remove(accounts%invitation_names, place)
         end if
         call lock_give(accounts%lock)
-        if (status%ok()) call save_people(accounts, status)
+        if (status%ok()) call save_both(accounts, status)
 
     contains
 
@@ -205,7 +215,7 @@ contains
             call end_sessions(accounts, user, session)
         end if
         call lock_give(accounts%lock)
-        call save_people(accounts, status)
+        call save_both(accounts, status)
     end subroutine account_set_password
 
     subroutine account_set_roles(accounts, name, roles, status)
@@ -243,7 +253,7 @@ contains
             if (is_disabled) call end_sessions(accounts, user, '')
         end if
         call lock_give(accounts%lock)
-        if (status%ok()) call save_people(accounts, status)
+        if (status%ok()) call save_both(accounts, status)
     end subroutine account_set_disabled
 
     subroutine account_remove(accounts, name, status)
@@ -267,7 +277,7 @@ contains
             call name_remove(accounts%user_names, user)
         end if
         call lock_give(accounts%lock)
-        if (status%ok()) call save_people(accounts, status)
+        if (status%ok()) call save_both(accounts, status)
     end subroutine account_remove
 
     subroutine find_user(accounts, name, user, status, keeps_admin)

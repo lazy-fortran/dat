@@ -42,6 +42,7 @@ contains
         character(len=*), intent(in) :: name, password
         character(len=TOKEN_LENGTH), intent(out) :: token
         type(status_t), intent(out) :: status
+        type(status_t) :: kept
         character(len=:), allocatable :: hash
         integer :: user, place
         logical :: is_right
@@ -69,6 +70,8 @@ contains
             status = status_fail(STD_ERR_DENIED, 'name or password is wrong')
         end if
         call lock_give(accounts%lock)
+        ! without a place on the disk people can still log in, `accounts_keep` tells it
+        if (status%ok()) call save_sessions(accounts, kept)
     end subroutine session_begin
 
     subroutine end_oldest(accounts, user)
@@ -92,15 +95,20 @@ contains
     end subroutine end_oldest
 
     subroutine session_end(accounts, token)
+        !! Also on the disk, so that a crash does not bring it back.
         type(accounts_t), intent(inout) :: accounts
         character(len=*), intent(in) :: token
+        type(status_t) :: kept
         integer :: place
 
         call lock_take(accounts%lock)
         place = name_find(accounts%session_names, sha256_string(token))
-        if (place > 0) call name_remove(accounts%session_names, place)
-        accounts%sessions_changed = .true.
+        if (place > 0) then
+            call name_remove(accounts%session_names, place)
+            accounts%sessions_changed = .true.
+        end if
         call lock_give(accounts%lock)
+        if (place > 0) call save_sessions(accounts, kept)
     end subroutine session_end
 
     subroutine session_who(accounts, token, who)
