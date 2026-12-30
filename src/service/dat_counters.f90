@@ -117,9 +117,9 @@ contains
                 write (number, '(i0)') count%seconds(modulo(now, int(SECONDS, int64)))
                 call text%add('"'//name//'":{"value":'//trim(number))
                 if (count%kind == COUNTER) then
-                    over = max(1_int64, min(now, int(RATE_OVER, int64)))
+                    over = max(0_int64, min(now - 1, int(RATE_OVER, int64)))      ! what was before the first note has no rate
                     write (number, '(f0.1)') real(count%seconds(modulo(now, int(SECONDS, int64))) - &
-                        count%seconds(modulo(now - over, int(SECONDS, int64))), kind(1d0))/over
+                        count%seconds(modulo(now - over, int(SECONDS, int64))), kind(1d0))/max(1_int64, over)
                     if (number(1:1) == '.') number = '0'//number
                     call text%add(',"rate":'//trim(number))
                 end if
