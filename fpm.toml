@@ -19,10 +19,10 @@ implicit-external = false
 source-form = "free"
 
 [dependencies]
-fortsched = { git = "https://github.com/lazy-fortran/fortsched.git", rev = "bb761a54c2ba1ad5d5432505ff6a193e0573c331" }
-fortstd = { git = "https://github.com/lazy-fortran/fortstd.git", rev = "ebe02fcfca0480b70edd64e4e1cfb676d4735f66" }
-fortstor = { git = "https://github.com/lazy-fortran/fortstor.git", rev = "88c34ba8729d32f1c9a9c2d19ded37ebcb7b887f" }
-fortweb = { git = "https://github.com/lazy-fortran/fortweb.git", rev = "677751f14ce2ab94de154a55b7aee5ad5d3edf1f" }
+fortsched = { git = "https://github.com/lazy-fortran/fortsched.git", rev = "50707d7c53b661446c6178ff78dcc36e39da4b08" }
+fortstd = { git = "https://github.com/lazy-fortran/fortstd.git", rev = "6ecef9d0ccc33817b6fc8398061ef749d118e2e1" }
+fortstor = { git = "https://github.com/lazy-fortran/fortstor.git", rev = "6c76ac9cf6708b06a21a472f396d88a1fc0e4520" }
+fortweb = { git = "https://github.com/lazy-fortran/fortweb.git", rev = "4bfcc83280c2e288b855ab2c319d9763e28e4740" }
 
 [[executable]]
 name = "dat"
