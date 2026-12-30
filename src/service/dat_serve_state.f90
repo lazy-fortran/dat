@@ -39,7 +39,7 @@ module dat_serve_state
 
     type, public :: route_t
         character(len=:), allocatable :: method, path, role
-        logical :: is_open_end = .false., in_worker = .false.
+        logical :: is_open_end = .false., in_worker = .false., is_bulk = .false.
         integer(int64) :: most_body = 1048576
         procedure(page_work), pointer, nopass :: page => null(), early => null()
     end type route_t

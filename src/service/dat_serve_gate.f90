@@ -33,6 +33,7 @@ contains
 
         call come_in(visit, exchange, route)
         if (route == 0) return
+        exchange%is_bulk = visit%service%routes(route)%is_bulk
         if (visit%service%routes(route)%in_worker) then
             exchange%later => work_answer
         else
